@@ -1,0 +1,24 @@
+# Core dependencies for HR RAG Notebook
+# Install with: pip install -r notebook_bundle/requirements_notebook.txt
+
+# PDF Processing
+PyPDF2>=3.0.0
+
+# Vector embeddings and storage
+sentence-transformers>=2.2.2
+chromadb>=0.4.24
+
+# LLM integration
+google-generativeai>=0.3.0
+
+# Agentic framework
+langgraph>=0.0.20
+
+# Data processing (use pre-built wheels to avoid build issues)
+pandas>=1.5.0,<2.0.0
+numpy>=1.24.0,<1.26.0
+
+# Modern UI framework
+gradio>=4.0.0
+
+

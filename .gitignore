@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+.env*
+.env*/
+
+# Jupyter
+.ipynb_checkpoints/
+.notebooks_cache/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Data
+/data/*.sqlite
+/data/*.db
+/data/*.db-* 
