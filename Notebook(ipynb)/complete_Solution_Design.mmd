@@ -1,0 +1,108 @@
+flowchart TD
+    %% Users Layer
+    subgraph Users ["👥 Users"]
+        E1[Employee]
+        M1[Manager]  
+        HR1[HR Staff]
+    end
+    
+    %% Interface Layer
+    subgraph Interface ["🖥️ Interface Layer"]
+        C1[HR Chatbot Agent]
+        C2[HR Dashboard]
+    end
+    
+    %% Orchestration Layer
+    subgraph Orchestration ["🎯 Orchestration Layer"]
+        SUP[Supervisor Agent]
+        ORC[Workflow Orchestrator]
+    end
+    
+    %% Business Process Flow
+    subgraph BusinessFlow ["📋 Core HR Processes"]
+        A[Task Management] --> B[Task reassignment needed]
+        B --> C[Reassign tasks to other employees]
+        
+        D[Ask Questions - AI Chatbot] --> E[HR policies, time off, due reminders]
+        D --> F[Time off balance query]
+        
+        G[Employee Taskforce Card] --> H[Workload & assignment view]
+        I[Department Taskforce Card] --> J[Department level summary]
+        
+        K[TimeSheet Management] --> L[Assigned tasks with hours]
+        C --> L
+        
+        L --> M[Time off balance, worked hours]
+        
+        M --> N[Review time off balance]
+        M --> O[Timesheet reminders]
+        M --> P[Auto fill based on past entries]
+        M --> Q[Delayed timesheets detected]
+        
+        N --> R[Update PTOs earned]
+        R --> S[Employee has PTOs earned]
+        S --> T[Floating holidays, weekends, chaos days]
+        S --> U[Leave of absence requests]
+        U --> V[Absence approvals]
+        V --> W[Timesheet approval or auto approval]
+        W --> X[Open time card]
+        X --> Y[Invite employees to submit timesheet]
+        
+        L --> Z[Audit timesheets using AI]
+        Z --> AA[Generate exception reports]
+    end
+    
+    %% Specialist Agents
+    subgraph Agents ["🤖 Specialist Agents"]
+        POL[HR Policy Agent]
+        TASK[Task Assignment Agent]
+        PTO_AGENT[PTO & Time Agent]
+        AUD[Timesheet AI Audit Agent]
+        EXP[Expense Agent - Future]
+    end
+    
+    %% Data Layer
+    subgraph DataLayer ["💾 Local Data Layer"]
+        VDB[("RAG Vector Store - Policies & History")]
+        TDB[("Timesheet Database")]
+        EDB[("Expense Database")]
+        FS[("Local File Store - Receipts & Images")]
+    end
+    
+    %% Connections Between Layers
+    Users --> Interface
+    Interface --> Orchestration
+    Orchestration --> BusinessFlow
+    Orchestration --> Agents
+    
+    %% Agent to Data Connections
+    POL --> VDB
+    TASK --> VDB
+    PTO_AGENT --> TDB
+    AUD --> TDB
+    EXP --> EDB
+    EXP --> FS
+    
+    %% Business Process to Data
+    Y --> TDB
+    AA --> TDB
+    VDB <--> TDB
+    
+    %% Styling
+    style Users fill:#f9f7d9,stroke:#c9b458,stroke-width:2px
+    style Interface fill:#d5e8d4,stroke:#82b366,stroke-width:2px
+    style Orchestration fill:#fff2cc,stroke:#d6b656,stroke-width:2px
+    style BusinessFlow fill:#e1d5e7,stroke:#9673a6,stroke-width:2px
+    style Agents fill:#dae8fc,stroke:#6c8ebf,stroke-width:2px
+    style DataLayer fill:#ffe6cc,stroke:#e67e22,stroke-width:2px
+    
+    style A fill:#fff2cc
+    style D fill:#d5e8d4
+    style G fill:#e1d5e7
+    style I fill:#dae8fc
+    style K fill:#d5e8d4
+    style R fill:#ffcccb
+    style S fill:#ffe6cc
+    style V fill:#ffcccb
+    style Z fill:#d5e8d4
+    style TDB fill:#fff2cc
